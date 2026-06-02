@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.codesearcher.mapper.TaskMapper">
+
+    <resultMap id="TaskMap" type="com.codesearcher.entity.Task">
+        <id property="id" column="id"/>
+        <result property="repoId" column="repo_id"/>
+        <result property="repoName" column="repo_name"/>
+        <result property="branches" column="branches"/>
+        <result property="modules" column="modules"/>
+        <result property="status" column="status"/>
+        <result property="summary" column="summary"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="startedAt" column="started_at"/>
+        <result property="finishedAt" column="finished_at"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO task (repo_id, repo_name, branches, modules, status, summary,
+                          created_by, created_at, started_at, finished_at)
+        VALUES (#{repoId}, #{repoName}, #{branches}, #{modules}, #{status}, #{summary},
+                #{createdBy}, #{createdAt}, #{startedAt}, #{finishedAt})
+    </insert>
+
+    <update id="updateStatus">
+        UPDATE task
+        SET status=#{status},
+            summary=#{summary},
+            started_at=COALESCE(#{startedAt}, started_at),
+            finished_at=COALESCE(#{finishedAt}, finished_at)
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteById">DELETE FROM task WHERE id=#{id}</delete>
+
+    <select id="selectById" resultMap="TaskMap">
+        SELECT * FROM task WHERE id=#{id}
+    </select>
+
+    <select id="selectAll" resultMap="TaskMap">
+        SELECT * FROM task ORDER BY id DESC
+    </select>
+
+    <select id="selectRecent" resultMap="TaskMap">
+        SELECT * FROM task ORDER BY id DESC LIMIT #{limit}
+    </select>
+</mapper>

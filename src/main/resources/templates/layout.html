@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="topbar" th:fragment="nav">
+    <div class="brand">Code Searcher</div>
+    <div class="nav-links">
+        <a th:href="@{/repos}">仓库管理</a>
+        <a th:href="@{/launch}">代码启动</a>
+        <a th:href="@{/tasks}">任务列表</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit">退出</button>
+    </form>
+</nav>
+</body>
+</html>

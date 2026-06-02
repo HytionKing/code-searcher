@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>代码启动 - Code Searcher</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div th:replace="~{layout :: nav}"></div>
+<main class="content">
+    <h2>代码启动</h2>
+    <div class="launch-form">
+        <label>选择仓库
+            <select id="repoSelect" onchange="onRepoChange()">
+                <option value="">-- 请选择 --</option>
+            </select>
+        </label>
+        <button onclick="loadBranches()">拉取分支</button>
+
+        <div class="block">
+            <strong>选择分支（多选）</strong>
+            <div id="branchList" class="check-list"></div>
+        </div>
+
+        <div class="block">
+            <strong>指定模块名（可选，逗号分隔；留空则自动检测全部）</strong>
+            <input id="moduleInput" placeholder="user-service,order-service"/>
+            <p class="hint">系统会克隆代码后扫描带 @SpringBootApplication 的子模块；这里只填模块的 artifactId/目录名即可。</p>
+        </div>
+
+        <button class="primary" onclick="submitTask()">开始</button>
+        <div id="launchMsg"></div>
+    </div>
+</main>
+<script src="/js/launch.js"></script>
+</body>
+</html>

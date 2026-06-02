@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>任务详情 - Code Searcher</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div th:replace="~{layout :: nav}"></div>
+<main class="content">
+    <a href="/tasks" class="back-link">&larr; 返回任务列表</a>
+    <h2>任务详情 #<span id="taskId"></span></h2>
+    <div id="taskSummary" class="task-summary"></div>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>分支</th><th>模块</th><th>状态</th><th>端口</th><th>PID</th>
+            <th>开始时间</th><th>结束时间</th><th>保活至</th><th>错误</th><th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="moduleTbody"></tbody>
+    </table>
+
+    <div id="logModal" class="modal hidden">
+        <div class="modal-card wide">
+            <h3>日志 <small id="logTitle"></small></h3>
+            <pre id="logContent" class="log-box"></pre>
+            <div class="actions">
+                <button onclick="refreshLog()">刷新</button>
+                <button onclick="closeLogModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="/js/task-detail.js"></script>
+</body>
+</html>

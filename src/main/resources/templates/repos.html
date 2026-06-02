@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>仓库管理 - Code Searcher</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div th:replace="~{layout :: nav}"></div>
+<main class="content">
+    <div class="page-header">
+        <h2>仓库管理</h2>
+        <button class="primary" onclick="openRepoModal()">+ 新增仓库</button>
+    </div>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th><th>名称</th><th>GitLab Host</th><th>项目路径</th>
+            <th>认证方式</th><th>分支前缀</th><th>更新时间</th><th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="repoTbody"></tbody>
+    </table>
+
+    <div id="repoModal" class="modal hidden">
+        <div class="modal-card">
+            <h3 id="modalTitle">新增仓库</h3>
+            <form id="repoForm">
+                <input type="hidden" name="id"/>
+                <label>名称<input name="name" required/></label>
+                <label>Git URL<input name="gitUrl" placeholder="https://gitlab.example.com/group/repo.git" required/></label>
+                <label>GitLab Host<input name="gitlabHost" placeholder="https://gitlab.example.com"/></label>
+                <label>项目路径<input name="projectPath" placeholder="group/repo"/></label>
+                <label>认证方式
+                    <select name="authType">
+                        <option value="TOKEN">Access Token (推荐)</option>
+                        <option value="PASSWORD">用户名/密码</option>
+                    </select>
+                </label>
+                <label>Access Token <small>(编辑时留空表示不修改)</small><input name="accessToken" type="password"/></label>
+                <label>用户名<input name="username"/></label>
+                <label>密码 <small>(编辑时留空表示不修改)</small><input name="password" type="password"/></label>
+                <label>分支前缀<input name="branchPrefix" placeholder="release/ 或 feature/"/></label>
+                <label>Swagger 路径 <small>(逗号分隔多个)</small><input name="swaggerPaths" placeholder="/swagger-ui/index.html,/doc.html"/></label>
+                <label>Actuator 路径<input name="actuatorPath" placeholder="/actuator/health"/></label>
+                <label>JVM 参数<input name="jvmArgs" placeholder="-Xmx512m -Dxxx=yyy"/></label>
+                <label>Spring Profile<input name="springProfile" placeholder="dev"/></label>
+                <div class="actions">
+                    <button type="button" onclick="closeRepoModal()">取消</button>
+                    <button type="submit" class="primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<script src="/js/repos.js"></script>
+</body>
+</html>

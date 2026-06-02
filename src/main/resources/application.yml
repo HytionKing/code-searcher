@@ -1,0 +1,103 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: code-searcher
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:./data/app.db
+    username:
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.codesearcher.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.codesearcher: INFO
+  file:
+    name: ./logs/app.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# ==================== 业务自定义配置 ====================
+app:
+  # 内置登录账号（可配置多个）
+  auth:
+    users:
+      - username: admin
+        password: admin123
+      - username: dev
+        password: dev123
+    # token加密用的AES密钥(16位)，用于加密存储GitLab token
+    secret-key: "CodeSearcher2026"
+
+  # 工作空间：代码克隆、构建产物的根目录
+  workspace:
+    root: ./workspace
+    # 任务成功后保留多久自动kill并清理（分钟）
+    keep-alive-minutes: 5
+    # 历史构建日志保留天数
+    log-retention-days: 7
+
+  # Maven 配置
+  maven:
+    # mvn 可执行文件路径；为空则用系统PATH中的 mvn / mvn.cmd
+    home: ""
+    # 私服 settings.xml 路径；为空则不指定 -s 参数（使用Maven默认）
+    settings-xml: ""
+    # 编译参数
+    build-args: "clean package -DskipTests"
+
+  # 端口池：启动服务时动态分配
+  port-pool:
+    start: 18000
+    end: 18999
+
+  # 任务并发控制
+  task:
+    # 同时执行的任务数
+    max-concurrent: 2
+    # 单个服务启动超时（秒）
+    startup-timeout-seconds: 300
+    # 单个模块编译超时（秒）
+    build-timeout-seconds: 1200
+
+  # 健康检查配置（每个仓库可单独覆盖）
+  health-check:
+    # actuator健康端点
+    actuator-path: "/actuator/health"
+    # swagger路径模板，按顺序探测，命中即算成功
+    swagger-paths:
+      - "/swagger-ui/index.html"
+      - "/swagger-ui.html"
+      - "/doc.html"
+    # 探测间隔（毫秒）
+    probe-interval-ms: 2000
+
+  # GitLab默认分支前缀过滤（仓库级可覆盖）
+  gitlab:
+    default-branch-prefix: ""

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>登录 - Code Searcher</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body class="login-page">
+<div class="login-card">
+    <h2>Code Searcher</h2>
+    <p class="subtitle">代码合并自助验证系统</p>
+    <div th:if="${param.error}" class="alert error">用户名或密码错误</div>
+    <div th:if="${param.logout}" class="alert info">您已退出登录</div>
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="用户名" required autofocus/>
+        <input type="password" name="password" placeholder="密码" required/>
+        <button type="submit">登录</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+target/
+*.class
+*.jar
+*.war
+.idea/
+*.iml
+.vscode/
+.DS_Store
+logs/
+data/
+workspace/
+build-logs/
+*.log
+application-local.yml
+.mvn/
+mvnw
+mvnw.cmd

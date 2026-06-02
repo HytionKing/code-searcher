@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>任务列表 - Code Searcher</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<div th:replace="~{layout :: nav}"></div>
+<main class="content">
+    <div class="page-header">
+        <h2>任务列表</h2>
+        <button onclick="loadTasks()">刷新</button>
+    </div>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th><th>仓库</th><th>分支</th><th>状态</th><th>结果</th>
+            <th>创建人</th><th>创建时间</th><th>完成时间</th><th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="taskTbody"></tbody>
+    </table>
+</main>
+<script src="/js/tasks.js"></script>
+</body>
+</html>
